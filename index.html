@@ -1,0 +1,1142 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Meta-Consciousness Field</title>
+<style>
+/* Layout: full-viewport 3D field. The Recursive Continuum Field's particle figure-eights,
+   wrapped over a sphere: chains run from Reality (front) to the Chiasm (back),
+   every surface node loops into meta-consciousness at the core. The dark is consciousness. */
+:root {
+  --bg: #050611;
+  --bg-grad-top: #0c0e22;
+  --bg-grad-bot: #02030a;
+  --fg: #eef0ff;
+  --fg-dim: #9099bb;
+  --rule: rgba(238, 240, 255, 0.14);
+  --gold: #f2c14e;
+  color-scheme: dark;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 50% 20%, var(--bg-grad-top) 0%, var(--bg-grad-bot) 72%), var(--bg);
+  color: var(--fg);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+#stage { position: fixed; inset: 0; z-index: 0; }
+#stage canvas { display: block; width: 100%; height: 100%; }
+#overlay {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 20px);
+  left: max(20px, calc(env(safe-area-inset-left, 0px) + 20px));
+  z-index: 2; pointer-events: none; max-width: 330px;
+}
+.mark { font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+#overlay h1 { margin: 0 0 10px; font-family: 'Fraunces', 'Times New Roman', serif; font-weight: 400; font-size: 26px; line-height: 1.05; letter-spacing: -0.01em; text-wrap: balance; }
+#overlay p { margin: 0 0 8px; font-size: 12px; line-height: 1.55; color: var(--fg-dim); }
+#overlay p.ground { color: var(--fg); }
+#legend-box {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 20px);
+  right: max(20px, calc(env(safe-area-inset-right, 0px) + 20px));
+  z-index: 2; pointer-events: none; max-width: 250px;
+}
+.legend-title { font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--fg-dim); margin-bottom: 10px; }
+.legend { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.legend li { display: flex; align-items: center; gap: 10px; font-size: 10.5px; color: var(--fg); font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; letter-spacing: 0.04em; }
+.legend .dot { width: 7px; height: 7px; border-radius: 999px; flex-shrink: 0; }
+.legend .sq { width: 9px; height: 9px; border-radius: 2px; flex-shrink: 0; background: #050611; border: 1px solid var(--rule); }
+.legend hr { border: 0; border-top: 1px solid var(--rule); margin: 2px 0; width: 100%; }
+#hint {
+  position: fixed; bottom: calc(env(safe-area-inset-bottom, 0px) + 24px); left: 50%; transform: translateX(-50%);
+  z-index: 2; pointer-events: none;
+  font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--fg-dim); padding: 6px 12px; border: 1px solid var(--rule); border-radius: 999px;
+  background: rgba(5, 6, 17, 0.5); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); white-space: nowrap;
+}
+@media (max-width: 720px) {
+  #legend-box { display: none; }
+  #overlay h1 { font-size: 20px; }
+  #overlay { max-width: 260px; }
+  #overlay p.extra { display: none; }
+}
+#eqbar { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 52px); z-index: 2; pointer-events: none; text-align: center; width: max-content; max-width: calc(100% - 32px); }
+#eqbar .eqline { font-family: 'STIX Two Text', 'Cambria Math', Georgia, serif; font-style: italic; font-size: 20px; color: var(--gold); }
+#eqbar .eqkey { margin-top: 6px; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; letter-spacing: 0.04em; color: var(--fg-dim); }
+#eqbar .op { font-style: normal; font-family: 'Cambria Math', 'STIX Two Math', 'Segoe UI Symbol', 'DejaVu Sans', serif; font-size: 0.8em; }
+@media (max-width: 600px) { #eqbar .eqline { font-size: 14px; } #eqbar .eqkey { font-size: 9.5px; } }
+.e { white-space: nowrap; display: inline-block; margin: 0 0.15em; }
+.sep { opacity: 0.6; }
+#license { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 5px); z-index: 2; width: max-content; max-width: calc(100% - 32px); text-align: center; font-family: 'Inter', system-ui, sans-serif; font-size: 8.5px; line-height: 1.3; letter-spacing: 0.02em; color: var(--fg-dim); opacity: 0.8; }
+#license a { color: var(--fg-dim); }
+@media (max-width: 600px) { #license .lfull { display: none; } }
+#eqbar { bottom: calc(env(safe-area-inset-bottom, 0px) + 58px); }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=STIX+Two+Text:wght@400&display=swap">
+
+<div id="stage"></div>
+<div id="overlay">
+  <h1>Meta-Consciousness Field</h1>
+  <p>The Recursive Continuum as a sphere. <a href="https://claude.ai/artifact/VqLesUr3igfP8K5ynV88Xf" style="pointer-events:auto;color:var(--gold)">Read the figure</a></p>
+</div>
+<div id="eqbar"><div class="eqline"><span class="e">P = L ∞ S</span><span class="sep"> · </span><span class="e">Φ<sub>A</sub> + Φ<sub>B</sub> + Φ<sub>C</sub> + Φ<sub>M</sub> = 0</span><span class="sep"> · </span><span class="e">Ω = Ω <span class="op">⊕</span> ε(Ω), ε <span class="op">≢</span> 0</span><span class="sep"> · </span><span class="e">ρ<sub>A</sub> = Tr<sub>B</sub> |ψ⟩⟨ψ|</span><span class="sep"> · </span><span class="e">τṀ = x̄ − M</span></div><div class="eqkey">L lived · S seen · ∞ joint · Φ flow into Reality · Ω the whole · = the Chiasm · ε the residue, the horizon · Tr the trace a part keeps of the whole · M the unconscious, the whole registered from inside</div></div>
+<div id="hint">Drag · Scroll · Pinch · Tap a part to explore</div>
+<div id="license">&copy; 2026 George Wanjau &middot; <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license">CC BY-NC-ND 4.0</a><span class="lfull"> &middot; Free to share unchanged, with credit; no adaptations or commercial use.</span></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<script>
+(function(){
+  const stage = document.getElementById('stage');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, 1, 1, 8000);
+  const camState = { radius: 1000, theta: 1.05, phi: 1.2 };
+  function updateCamera(){
+    const sp = Math.sin(camState.phi);
+    camera.position.set(
+      camState.radius * sp * Math.cos(camState.theta),
+      camState.radius * Math.cos(camState.phi),
+      camState.radius * sp * Math.sin(camState.theta)
+    );
+    camera.lookAt(0, 0, 0);
+  }
+  updateCamera();
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setClearColor(0x000000, 0);
+  stage.appendChild(renderer.domElement);
+  function resize(){
+    const w = stage.clientWidth, h = stage.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camState.radius = Math.max(camState.radius, w < 640 ? 1350 : 1000);
+    camera.updateProjectionMatrix();
+    updateCamera();
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function makeGlowTexture(){
+    const size = 64, c = document.createElement('canvas');
+    c.width = c.height = size;
+    const ctx = c.getContext('2d');
+    const g = ctx.createRadialGradient(size/2, size/2, 0, size/2, size/2, size/2);
+    g.addColorStop(0.0, 'rgba(255,255,255,1)');
+    g.addColorStop(0.3, 'rgba(255,255,255,0.55)');
+    g.addColorStop(0.6, 'rgba(255,255,255,0.15)');
+    g.addColorStop(1.0, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, size, size);
+    const t = new THREE.CanvasTexture(c); t.needsUpdate = true; return t;
+  }
+  const glowTex = makeGlowTexture();
+  function pointsMat(color, size, opacity){
+    return new THREE.PointsMaterial({ size, map: glowTex, color, transparent: true, opacity,
+      depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true });
+  }
+
+  // --- the sphere: theta = distance from Reality (front pole), phi = direction ---
+  const RS = 300;
+  const PI = Math.PI;
+  function P(th, ph, r){
+    r = r || RS;
+    return new THREE.Vector3(r * Math.sin(th) * Math.cos(ph), r * Math.sin(th) * Math.sin(ph), r * Math.cos(th));
+  }
+
+  const COL = {
+    LB: 0x7fd4ff, PB: 0xa6c3ff, PA: 0xffb6a6, LA: 0xff8787,
+    CO: 0xf2c14e, DN: 0xffd98a, Q: 0xfff1c9, H: 0xa5b4fc, R: 0xffe4a8, M: 0xffc94a
+  };
+
+  // Chain segments over the surface. Each is a cluster of four tumbling figure-eights,
+  // as in the Recursive Continuum Field, spanning a chord between two surface points.
+  const CHAINS = [
+    // horizontal, toward A
+    { key: 'PA', a: 0,      b: PI/3, ph: 0,     color: COL.PA, n: 3600, node: true },
+    { key: 'LA', a: PI/3, b: 2*PI/3, ph: 0,     color: COL.LA, n: 3600, node: true },
+    { key: 'QA', a: 2*PI/3, b: .87*PI, ph: 0,     color: COL.Q,  n: 3000 },
+    // horizontal, toward B
+    { key: 'PB', a: 0,      b: PI/3, ph: PI,    color: COL.PB, n: 3600, node: true },
+    { key: 'LB', a: PI/3, b: 2*PI/3, ph: PI,    color: COL.LB, n: 3600, node: true },
+    { key: 'QB', a: 2*PI/3, b: .87*PI, ph: PI,    color: COL.Q,  n: 3000 },
+    // vertical, cosmological (up)
+    { key: 'CO', a: 0,      b: .50*PI, ph: PI/2,  color: COL.CO, n: 3800, node: true },
+    { key: 'QE', a: .50*PI, b: .80*PI, ph: PI/2,  color: COL.Q,  n: 3000 },
+    // vertical, atomic (down)
+    { key: 'DN', a: 0,      b: .50*PI, ph: -PI/2, color: COL.DN, n: 3800, node: true },
+    { key: 'QF', a: .50*PI, b: .80*PI, ph: -PI/2, color: COL.Q,  n: 3000 },
+  ];
+
+  const TUBE_R = 3.0;
+  const phiG = (1 + Math.sqrt(5)) / 2;
+  const goldenRates = [1, -1/phiG, 1/phiG**2, -1/phiG**3];
+  const flipSpeed = 0.02484;
+  const qFlat = new THREE.Quaternion();
+  const qPlane = new THREE.Quaternion().setFromEuler(new THREE.Euler(PI/2, 0, 0));
+  const axisX = new THREE.Vector3(1, 0, 0), axisY = new THREE.Vector3(0, 1, 0);
+
+  // orientation that maps local x to dir and local y to a chosen normal
+  function orient(dir, normalHint){
+    const x = dir.clone().normalize();
+    let y = normalHint.clone().sub(x.clone().multiplyScalar(normalHint.dot(x)));
+    if (y.lengthSq() < 1e-6) y = Math.abs(x.y) < 0.9 ? new THREE.Vector3(0,1,0) : new THREE.Vector3(1,0,0);
+    y.sub(x.clone().multiplyScalar(y.dot(x))).normalize();
+    const z = new THREE.Vector3().crossVectors(x, y);
+    const m = new THREE.Matrix4().makeBasis(x, y, z);
+    return new THREE.Quaternion().setFromRotationMatrix(m);
+  }
+
+  const figs = [];
+  function addCluster(center, half, orientQ, color, perFig, nFigs, opacity, sign, phase){
+    for (let f = 0; f < nFigs; f++) {
+      const tArr = new Float32Array(perFig), vArr = new Float32Array(perFig);
+      const tSpeed = new Float32Array(perFig), tr = new Float32Array(perFig);
+      for (let i = 0; i < perFig; i++) {
+        tArr[i] = Math.random() * PI * 2;
+        vArr[i] = Math.random() * PI * 2;
+        tSpeed[i] = 0.008 + Math.random() * 0.008;
+        tr[i] = 0.4 + Math.random() * 0.9;
+      }
+      const positions = new Float32Array(perFig * 3);
+      const geom = new THREE.BufferGeometry();
+      geom.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      scene.add(new THREE.Points(geom, pointsMat(new THREE.Color(color).multiplyScalar(1.3), 2.4, opacity)));   // figure-eights 30% brighter
+      figs.push({
+        center, half, orientQ,
+        baseQ: f % 2 === 0 ? qFlat : qPlane,
+        flipAxis: f === 3 ? axisY : axisX,
+        rate: goldenRates[f] * sign,
+        angle: phase + f * 0.41,
+        tArr, vArr, tSpeed, tr, positions, geom,
+        finalQ: new THREE.Quaternion(), flipQ: new THREE.Quaternion()
+      });
+    }
+  }
+  // the swept envelope of a cluster, as in the original field
+  function addEnvelope(center, half, orientQ, color, n, opacity){
+    const positions = new Float32Array(n * 3), v3 = new THREE.Vector3();
+    for (let i = 0; i < n; i++) {
+      const u = Math.random() * 2 - 1, axial = u * half;
+      const envR = Math.abs(axial) * Math.sqrt(Math.max(0, 1 - u * u)) * 0.5 + TUBE_R * 1.05;
+      const v = Math.random() * PI * 2, r = envR + (Math.random() - 0.5) * 2.5;
+      v3.set(axial, r * Math.cos(v), r * Math.sin(v)).applyQuaternion(orientQ).add(center);
+      positions[i*3] = v3.x; positions[i*3+1] = v3.y; positions[i*3+2] = v3.z;
+    }
+    const geom = new THREE.BufferGeometry();
+    geom.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    scene.add(new THREE.Points(geom, pointsMat(new THREE.Color(color).multiplyScalar(1.3), 2.0, opacity)));
+  }
+
+  const surfaceNodes = [];
+  CHAINS.forEach((c, i) => {
+    const A = P(c.a, c.ph), B = P(c.b, c.ph);
+    const center = A.clone().add(B).multiplyScalar(0.5);
+    const half = A.distanceTo(B) / 2;
+    const dir = B.clone().sub(A);
+    const outward = center.lengthSq() > 1 ? center.clone().normalize() : new THREE.Vector3(0, 0, 1);
+    const q = orient(dir, outward);
+    const sign = (i % 2 === 0 ? 1 : -1);
+    addCluster(center, half, q, c.color, c.n, 4, 0.95, sign, i * 0.63);
+    addEnvelope(center, half, q, c.color, Math.round(c.n * 1.4), 0.75);
+    if (c.node) surfaceNodes.push({ key: c.key, at: P(c.b, c.ph), color: c.color });
+  });
+  surfaceNodes.push({ key: 'R', at: P(0, 0), color: COL.R });
+  surfaceNodes.push({ key: 'H', at: P(PI, 0), color: COL.H });
+
+  // core loops: a figure-eight from every surface node to meta-consciousness at the centre
+  surfaceNodes.forEach((s, i) => {
+    const center = s.at.clone().multiplyScalar(0.5);
+    const half = s.at.length() / 2;
+    const q = orient(s.at.clone().negate(), new THREE.Vector3(0.3, 1, 0.2));
+    addCluster(center, half, q, s.color, 2600, 2, 0.6, i % 2 ? 1 : -1, i * 0.9);
+  });
+
+  // glowing orbs: Reality (front), Chiasm (back), meta-consciousness (core)
+  const orbGroups = [];
+  function addOrb(center, rad, n, color, size, opacity, spin){
+    const pos = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) {
+      const t = Math.random() * PI * 2, ph = Math.acos(Math.random() * 2 - 1);
+      const r = rad * Math.pow(Math.random(), 2), sp = Math.sin(ph);
+      pos[i*3] = r * sp * Math.cos(t); pos[i*3+1] = r * Math.cos(ph); pos[i*3+2] = r * sp * Math.sin(t);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const pts = new THREE.Points(g, pointsMat(color, size, opacity));
+    const grp = new THREE.Group(); grp.position.copy(center); grp.add(pts); scene.add(grp);
+    orbGroups.push({ grp, spin });
+    return grp;
+  }
+  addOrb(P(0, 0), 26, 4500, COL.R, 2.6, 0.9, 0.004);
+  addOrb(new THREE.Vector3(), 46, 9000, COL.M, 2.8, 0.95, 0.006);
+  addOrb(new THREE.Vector3(), 90, 3500, COL.M, 2.2, 0.35, -0.006 / phiG);
+
+  // node spheres: translucent shells with a wireframe, as in the 3D representations
+  scene.add(new THREE.AmbientLight(0x4a6a90, 0.7));
+  { const key = new THREE.DirectionalLight(0xffffff, 0.9); key.position.set(400, 600, 500); scene.add(key); }
+  { const rim = new THREE.DirectionalLight(0x88b8ff, 0.35); rim.position.set(-500, -200, -400); scene.add(rim); }
+  // Janus orbs: every node is one thing with two faces (P = L ∞ S).
+  // The lived half (gold) faces meta-consciousness at the core; the seen half (red) faces outward.
+  const LIVED = new THREE.Color(0xffbf3c), SEEN = new THREE.Color(0xff5a4e);
+  function nodeSphere(center, rad, color, fillOp, wireOp, spin, janus = true){
+    const holder = new THREE.Group();
+    holder.position.copy(center);
+    if (janus && center.lengthSq() > 1) {
+      holder.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), center.clone().normalize());
+    }
+    const grp = new THREE.Group();   // spins about the outward axis, so the faces stay put
+    holder.add(grp);
+    const mat = (c, op) => new THREE.MeshPhongMaterial({ color: c, emissive: c, emissiveIntensity: 0.3, shininess: 60,
+      transparent: true, opacity: op, depthWrite: false, side: THREE.DoubleSide });
+    if (janus) {
+      const base = new THREE.Color(color);
+      const seen = base.clone().lerp(SEEN, 0.6), lived = base.clone().lerp(LIVED, 0.6);
+      grp.add(new THREE.Mesh(new THREE.SphereGeometry(rad, 48, 16, 0, 2 * PI, 0, PI / 2), mat(seen, fillOp * 1.6)));
+      grp.add(new THREE.Mesh(new THREE.SphereGeometry(rad, 48, 16, 0, 2 * PI, PI / 2, PI / 2), mat(lived, fillOp * 1.6)));
+      // the Janus face: the seam where lived meets seen
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(rad, 0.9, 6, 72),
+        new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55, depthWrite: false }));
+      ring.rotation.x = PI / 2;
+      grp.add(ring);
+    } else {
+      grp.add(new THREE.Mesh(new THREE.SphereGeometry(rad, 48, 32), mat(new THREE.Color(color), fillOp)));
+    }
+    grp.add(new THREE.LineSegments(
+      new THREE.WireframeGeometry(new THREE.SphereGeometry(rad, 18, 12)),
+      new THREE.LineBasicMaterial({ color, transparent: true, opacity: wireOp, depthWrite: false })
+    ));
+    scene.add(holder);
+    orbGroups.push({ grp, spin });
+  }
+  surfaceNodes.forEach((s, i) => {
+    if (s.key === 'H') return;   // no orb at the Chiasm: its nexus is a point of light instead
+    const big = s.key === 'R';
+    // persons, cosmos and atoms are 20% larger than the lived spheres
+    nodeSphere(s.at, big ? 36 : (['PA', 'PB', 'CO', 'DN'].includes(s.key) ? 36 : 30), s.color, big ? 0.12 : 0.09, big ? 0.32 : 0.24, (i % 2 ? 1 : -1) * 0.003);
+  });
+  CHAINS.filter(c => c.key[0] === 'Q').forEach((c, i) => {
+    nodeSphere(P(c.b, c.ph), 22, COL.Q, 0.05, 0.2, (i % 2 ? 1 : -1) * 0.004);
+  });
+  nodeSphere(new THREE.Vector3(), 62, COL.M, 0.08, 0.26, 0.002, false);
+
+  // interconnecting lines between the node spheres
+  {
+    const at = {};
+    surfaceNodes.forEach(s => { at[s.key] = s.at; });
+    CHAINS.filter(c => c.key[0] === 'Q').forEach(c => { at[c.key] = P(c.b, c.ph); });
+    const colOf = { PA: COL.PA, LA: COL.LA, PB: COL.PB, LB: COL.LB, CO: COL.CO, DN: COL.DN, R: COL.R, H: COL.H, QA: COL.Q, QB: COL.Q, QE: COL.Q, QF: COL.Q };
+    const lines = new THREE.Group();
+    scene.add(lines);
+    function addLine(pts, color, opacity){
+      const g = new THREE.BufferGeometry().setFromPoints(pts);
+      lines.add(new THREE.Line(g, new THREE.LineBasicMaterial({ color, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending })));
+    }
+    // great-circle arc over the surface, lifted just above it
+    function arc(a, b, color, opacity){
+      const ua = at[a].clone().normalize(), ub = at[b].clone().normalize();
+      const ang = ua.angleTo(ub), n = 48, pts = [];
+      for (let i = 0; i <= n; i++) {
+        const t = i / n;
+        let v;
+        if (ang < 1e-4) v = ua.clone();
+        else {
+          const s = Math.sin(ang);
+          v = ua.clone().multiplyScalar(Math.sin((1 - t) * ang) / s).add(ub.clone().multiplyScalar(Math.sin(t * ang) / s));
+        }
+        pts.push(v.multiplyScalar(RS * 1.012));
+      }
+      addLine(pts, color, opacity);
+    }
+    // along the chains: Reality to the Chiasm, every way round
+    [['R','PA','LA','QA'], ['R','PB','LB','QB'], ['R','CO','QE'], ['R','DN','QF']].forEach(chain => {
+      for (let i = 1; i < chain.length; i++) arc(chain[i-1], chain[i], colOf[chain[i]], 0.75);
+    });
+    // across the chains: rings joining neighbours at similar depth
+    [['PA','CO','PB','DN'], ['LA','CO','LB','DN'], ['QA','QE','QB','QF']].forEach(ring => {
+      for (let i = 0; i < ring.length; i++) arc(ring[i], ring[(i + 1) % ring.length], 0xc9d2f2, 0.32);
+    });
+    // spokes: every surface node to meta-consciousness at the core (not the quantum limits)
+    surfaceNodes.forEach(s => addLine([s.at.clone(), new THREE.Vector3()], COL.M, 0.45));
+  }
+
+  // the Chiasm and the Horizon of Knowing: from each quantum limit, a bundle of lines first curls
+  // into a small sphere behind the main one, then crosses the bundle from the opposite limit at the
+  // Chiasm, bows far outward, away from meta-consciousness (the horizon), and loops back onto the
+  // opposite quantum field. Small lobe and wide lobe make one figure-eight, crossing at the Chiasm.
+  const flowUpdates = [];
+  {
+    // the loops stay still; each pair is grouped around the midpoint of its two quantum fields
+    const pairs = [{}, {}];
+    pairs.forEach(p => { p.group = new THREE.Group(); scene.add(p.group); p.set = false; });
+    const arrowGeo = new THREE.ConeGeometry(2, 6.5, 10);
+    arrowGeo.translate(0, 1.5, 0);
+    const UP = new THREE.Vector3(0, 1, 0);
+    const XC = new THREE.Vector3(0, 0, -1.45 * RS);
+    const cQ = new THREE.Color(COL.Q), cX = new THREE.Color(0xeef0ff), cS = new THREE.Color(0xd2d9e6);   // silver: knowing, draining to the Chiasm
+    function ctrl(th0, k) {
+      // the path in the plane of the axis: from the quantum field in to meta-consciousness, once around
+      // the core, out through a narrowing funnel to the Chiasm, then out along the horizon bow
+      const s0 = Math.sin(th0), d0 = -Math.cos(th0), g = 1 + 0.07 * k, R = 0.36 + 0.025 * k;
+      const dy = [[d0, s0], [0.55, 0.33 + 0.02 * k], [0.12, R], [-R * 0.75, R * 0.68], [-R, 0], [-R * 0.7, -R * 0.7], [0.1, -R], [R * 0.85, -R * 0.5],
+                  [0.62, -0.27], [0.95, -0.18], [1.22, -0.09], [1.45, 0], [1.72, -0.16], [1.9 * g, -0.38 * g], [d0 + 0.42 * g, -(s0 + 0.22 * g)], [d0, -s0]];
+      return dy.map(([d, y]) => new THREE.Vector3(d, y, 0));
+    }
+    // a vortex: on the way in, each line winds around the axis, faster and faster as the funnel narrows,
+    // like water into a drain or matter into a black hole, and drains through the Chiasm; past the
+    // crossing it leaves straight along the bow. Every line in a bundle leaves and lands on one point.
+    const TW = 3.2 * PI;
+    function vortexPoints(th0, ph, k) {
+      const p2 = new THREE.CatmullRomCurve3(ctrl(th0, k), false, 'centripetal').getPoints(320), N = p2.length;
+      let ix = 0, b = Infinity;
+      p2.forEach((p, i) => { const dd = Math.hypot(p.x - 1.45, p.y); if (dd < b) { b = dd; ix = i; } });
+      return p2.map((p, i) => {
+        const t = i / (N - 1), fan = Math.min(1, 6 * t, 6 * (1 - t));
+        const a = ph + k * 0.1 * fan + (i <= ix ? TW * Math.pow(i / ix, 2.2) : 0);
+        return new THREE.Vector3(p.y * RS * Math.cos(a), p.y * RS * Math.sin(a), -p.x * RS);
+      });
+    }
+    CHAINS.filter(c => c.key[0] === 'Q').forEach(c => {
+      for (let k = -2; k <= 2; k++) {
+        const pts = vortexPoints(c.b, c.ph, k), N = pts.length;
+        let ix = 0, best = Infinity;
+        pts.forEach((p, i) => { const dd = p.distanceTo(XC); if (dd < best) { best = dd; ix = i; } });
+        const tx = ix / (N - 1);
+        const pr = pairs[(c.key === 'QA' || c.key === 'QB') ? 0 : 1];
+        if (!pr.set) {
+          const q0 = P(c.b, c.ph), q1 = P(c.b, c.ph + PI);
+          pr.M = q0.clone().add(q1).multiplyScalar(0.5);
+          pr.axis = q1.clone().sub(q0).normalize();
+          pr.group.position.copy(pr.M);
+          pr.set = true;
+        }
+        pts.forEach(p => p.sub(pr.M));
+        const colAt = t => {
+          if (t > tx) return cX.clone().lerp(cQ, (t - tx) / (1 - tx));
+          const a = t / tx;
+          return a < 0.3 ? cQ.clone().lerp(cS, a / 0.3) : a < 0.85 ? cS.clone() : cS.clone().lerp(cX, (a - 0.85) / 0.15);
+        };
+        const cols = new Float32Array(N * 3);
+        pts.forEach((p, i) => { const col = colAt(i / (N - 1)); cols[i*3] = col.r; cols[i*3+1] = col.g; cols[i*3+2] = col.b; });
+        const g = new THREE.BufferGeometry().setFromPoints(pts);
+        g.setAttribute('color', new THREE.BufferAttribute(cols, 3));
+        pr.group.add(new THREE.Line(g, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: k === 0 ? 0.95 : 0.62, depthWrite: false, blending: THREE.AdditiveBlending })));
+        // tunnelling spirals in round the core and drains through the funnel to the crossing; field lines climb the horizon bow to the same crossing
+        const n = 80, pos = new Float32Array(n * 3), pc = new Float32Array(n * 3), ts = new Float32Array(n), sp = new Float32Array(n), rch = new Float32Array(n);
+        for (let i = 0; i < n; i++) { ts[i] = Math.random(); sp[i] = 0.0016 + Math.random() * 0.0018; rch[i] = 0.5 + 0.5 * Math.random(); }
+        const pg = new THREE.BufferGeometry();
+        pg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+        pg.setAttribute('color', new THREE.BufferAttribute(pc, 3));
+        pr.group.add(new THREE.Points(pg, new THREE.PointsMaterial({ size: 2.0, map: glowTex, vertexColors: true, transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true })));
+        // faint arrows on every bow of the horizon: each leaves the quantum field and climbs the Horizon of
+        // Knowing, slowing and dimming as it rises; most fade before they reach the Chiasm
+        {
+          const NA = 4, at = [], wait = [], mats = [], cones = [], ar = [];
+          for (let i = 0; i < NA; i++) {
+            const m = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.8, depthWrite: false, blending: THREE.AdditiveBlending });
+            const cone = new THREE.Mesh(arrowGeo, m);
+            cone.visible = false;
+            pr.group.add(cone);
+            at.push(1); wait.push(Math.floor(Math.random() * 500)); mats.push(m); cones.push(cone); ar.push(0.55 + 0.45 * Math.random());
+          }
+          const dir = new THREE.Vector3();
+          flowUpdates.push(() => {
+            for (let i = 0; i < NA; i++) {
+              if (reduce) { cones[i].visible = false; continue; }
+              if (wait[i] > 0) { wait[i]--; cones[i].visible = false; continue; }
+              const u0 = (1 - at[i]) / (1 - tx);
+              at[i] -= 0.0011 * (1 - 0.75 * u0);
+              if (at[i] <= tx || u0 >= ar[i]) { at[i] = 1; ar[i] = 0.55 + 0.45 * Math.random(); wait[i] = 30 + Math.floor(Math.random() * 420); cones[i].visible = false; continue; }
+              const x = at[i] * (N - 1), j = Math.min(N - 2, Math.floor(x)), f = x - j, a = pts[j], b = pts[j + 1];
+              cones[i].position.set(a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f, a.z + (b.z - a.z) * f);
+              dir.subVectors(a, b).normalize();
+              cones[i].quaternion.setFromUnitVectors(UP, dir);
+              mats[i].color.copy(colAt(at[i]));
+              const u = (1 - at[i]) / (1 - tx);
+              mats[i].opacity = 0.8 * Math.min(1, u / 0.08) * Math.pow(Math.max(0, 1 - u / ar[i]), 0.7);
+              cones[i].visible = true;
+            }
+          });
+        }
+        flowUpdates.push(() => {
+          for (let i = 0; i < n; i++) {
+            if (!reduce) {
+              if (ts[i] < tx) { const a = ts[i] / tx; ts[i] += sp[i] * 0.5 * (0.4 + 1.4 * a * a); if (ts[i] >= tx) ts[i] = 0; }   // mirror of the gold: slow by the core, speeding up as it tightens into the Chiasm   // tunnelling: inward to the core, out through the funnel to the Chiasm
+              else {                                                           // field lines: up the Horizon of Knowing, slowing as they climb
+                const uu = (1 - ts[i]) / (1 - tx);
+                ts[i] -= sp[i] * 0.8 * (1 - 0.75 * uu);
+                if (uu >= rch[i] || ts[i] <= tx) { ts[i] = 1; rch[i] = 0.5 + 0.5 * Math.random(); }
+              }
+            }
+            const x = ts[i] * (N - 1), j = Math.min(N - 2, Math.floor(x)), f = x - j, a = pts[j], b = pts[j + 1];
+            pos[i*3] = a.x + (b.x - a.x) * f; pos[i*3+1] = a.y + (b.y - a.y) * f; pos[i*3+2] = a.z + (b.z - a.z) * f;
+            const col = colAt(ts[i]);
+            if (ts[i] < tx) col.multiplyScalar(1.25);
+            if (ts[i] > tx) col.multiplyScalar(Math.pow(Math.max(0, 1 - ((1 - ts[i]) / (1 - tx)) / rch[i]), 0.8));   // dimming toward the horizon's limit
+            pc[i*3] = col.r; pc[i*3+1] = col.g; pc[i*3+2] = col.b;
+          }
+          pg.attributes.position.needsUpdate = true;
+          pg.attributes.color.needsUpdate = true;
+        });
+      }
+    });
+  }
+
+  // the chiasm: through the core, each person's seen side lines up with the other's lived side
+  {
+    const pos = {};
+    surfaceNodes.forEach(s => { pos[s.key] = s.at; });
+    [['PA', 'LB', COL.PA, COL.LB], ['PB', 'LA', COL.PB, COL.LA]].forEach(([a, b, ca, cb]) => {
+      const A = pos[a].clone(), B = pos[b].clone();
+      const n = 120, pts = [], cols = new Float32Array((n + 1) * 3);
+      const c1 = new THREE.Color(ca), c2 = new THREE.Color(cb);
+      for (let i = 0; i <= n; i++) {
+        const t = i / n;
+        pts.push(A.clone().lerp(B, t));
+        const c = c1.clone().lerp(c2, t);
+        cols[i*3] = c.r; cols[i*3+1] = c.g; cols[i*3+2] = c.b;
+      }
+      const g = new THREE.BufferGeometry().setFromPoints(pts);
+      g.setAttribute('color', new THREE.BufferAttribute(cols, 3));
+      scene.add(new THREE.Line(g, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.95, depthWrite: false, blending: THREE.AdditiveBlending })));
+      [[A, B, ca], [B, A, cb]].forEach(([from, to, col]) => {
+        const m = 90, pp = new Float32Array(m * 3), ts = new Float32Array(m), sp = new Float32Array(m);
+        for (let i = 0; i < m; i++) { ts[i] = Math.random(); sp[i] = 0.0025 + Math.random() * 0.002; }
+        const pg = new THREE.BufferGeometry();
+        pg.setAttribute('position', new THREE.BufferAttribute(pp, 3));
+        scene.add(new THREE.Points(pg, pointsMat(col, 3.2, 0.9)));
+        const tmp = new THREE.Vector3();
+        flowUpdates.push(() => {
+          for (let i = 0; i < m; i++) {
+            if (!reduce) ts[i] = (ts[i] + sp[i]) % 1;
+            tmp.copy(from).lerp(to, ts[i]);
+            const wob = 3 * Math.sin(ts[i] * PI);
+            pp[i*3] = tmp.x; pp[i*3+1] = tmp.y + wob * Math.sin(i); pp[i*3+2] = tmp.z + wob * Math.cos(i);
+          }
+          pg.attributes.position.needsUpdate = true;
+        });
+      });
+    });
+  }
+
+  // the Chiasm's own faint figure-eight, tumbling between the crossing and meta-consciousness at the core
+  {
+    const X = new THREE.Vector3(0, 0, -1.45 * RS);
+    const center = X.clone().multiplyScalar(0.5);
+    const half = X.length() / 2;
+    const q = orient(X.clone(), new THREE.Vector3(0, 1, 0));
+    addCluster(center, half, q, 0xd8dcff, 1800, 4, 0.32, 1, 0.9);
+    addEnvelope(center, half, q, 0xd8dcff, 4000, 0.22);
+  }
+
+  // two ways of seeing the field: from inside (m = 0), and from consciousness (m = 1)
+  const view = { m: 0, target: 0 };
+  // the nexus of the Chiasm: the most intense light in the field, with a streak shooting from it out
+  // into the dark, light and matter together, the universe's light seen from the inside and the outside
+  {
+    const X = new THREE.Vector3(0, 0, -1.45 * RS);
+    const glow = (c, o) => new THREE.SpriteMaterial({ map: glowTex, color: c, transparent: true, opacity: o, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending });
+    const halo = [[300, 0x7f8cff, 0.22], [150, 0xdfe4ff, 0.5], [64, 0xffffff, 0.95], [28, 0xffffff, 1]].map(([s, c, o]) => {
+      const sp = new THREE.Sprite(glow(c, o)); sp.scale.set(s, s, 1); sp.position.copy(X); scene.add(sp); return { sp, s };
+    });
+    const L = 3.2 * RS, n = 900;
+    const bg = new THREE.BufferGeometry().setFromPoints([X.clone(), X.clone().add(new THREE.Vector3(0, 0, -L))]);
+    bg.setAttribute('color', new THREE.BufferAttribute(new Float32Array([1, 1, 1, 0, 0, 0]), 3));
+    const beamMat = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending });
+    scene.add(new THREE.Line(bg, beamMat));
+    const pos = new Float32Array(n * 3), col = new Float32Array(n * 3), u = new Float32Array(n), sp = new Float32Array(n), off = new Float32Array(n * 2), tint = [];
+    for (let i = 0; i < n; i++) {
+      u[i] = Math.random(); sp[i] = 0.0025 + Math.random() * 0.005;
+      const a = Math.random() * 2 * PI, r = Math.sqrt(Math.random()); off[i * 2] = Math.cos(a) * r; off[i * 2 + 1] = Math.sin(a) * r;
+      tint.push(i % 3 === 0 ? [1, 0.42, 0.36] : [0.95, 0.95, 1]);   // red for the knowing of being, white for light
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    scene.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 4.2, map: glowTex, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true })));
+    let t = 0;
+    flowUpdates.push(() => {
+      if (!reduce) t += 0.016;
+      const pulse = (1 + 0.1 * Math.sin(t * 2.2)) * (1 + 0.35 * view.m);
+      beamMat.opacity = 0.9 * (1 - view.m);
+      halo.forEach(h => h.sp.scale.set(h.s * pulse, h.s * pulse, 1));
+      for (let i = 0; i < n; i++) {
+        if (!reduce) u[i] = (u[i] + sp[i]) % 1;
+        const w = 3 + 30 * u[i], f = Math.pow(1 - u[i], 1.5) * (1 - view.m), c = tint[i];
+        pos[i * 3] = off[i * 2] * w; pos[i * 3 + 1] = off[i * 2 + 1] * w; pos[i * 3 + 2] = X.z - u[i] * L;
+        col[i * 3] = f * c[0]; col[i * 3 + 1] = f * c[1]; col[i * 3 + 2] = f * c[2];
+      }
+      g.attributes.position.needsUpdate = true; g.attributes.color.needsUpdate = true;
+    });
+  }
+
+  // Being, and the returning glow. Being (gold) leaves the Chiasm as a jet along the axis, slows against
+  // the knowing (silver) that drains the other way, is carried round meta-consciousness turning the same
+  // way as that drain, and leaves the core as a vortex that starts tight and opens, slowing, into
+  // Reality: the fountain mirroring the drain. The knowing of being (red) leaves the Chiasm as its light
+  // and comes back round the outside as a faint glow on the seen faces of Reality and the orbs.
+  {
+    const GOLD = new THREE.Color(0xffbf3c), REDC = new THREE.Color(0xff5a4e);
+    const XZ = -1.45 * RS, MR = 70, RZ = RS - 42;
+    function beingPath(a0) {
+      const pts = [], spd = [], bri = [];
+      const nJ = 110, nW = 260, nF = 560, nN = 300;
+      for (let i = 0; i <= nJ; i++) {            // jet: up the axis from the Chiasm, slowing against the drain
+        const s = i / nJ, z = XZ + (-MR - XZ) * s, r = 2 + 4 * s, a = a0 + 1.6 * s * s;
+        pts.push(new THREE.Vector3(r * Math.cos(a), r * Math.sin(a), z)); spd.push(1.5 - 1.0 * s); bri.push(1);
+      }
+      const aW = a0 + 1.6;
+      for (let i = 1; i <= nW; i++) {            // wrap: round the core, turning with the drain and sped up by it
+        const s = i / nW, r = MR * Math.sin(PI * s) + 6, z = -MR * Math.cos(PI * s), a = aW + 6 * PI * s;
+        pts.push(new THREE.Vector3(r * Math.cos(a), r * Math.sin(a), z)); spd.push(0.5 + 1.1 * s); bri.push(1);
+      }
+      const aF = aW + 6 * PI;
+      for (let i = 1; i <= nF; i++) {            // fountain: tight and fast at the core, opening, slowing and dimming toward Reality
+        const s = i / nF, r = 6 + 118 * Math.pow(s, 1.3), z = MR + (RZ - MR) * s, a = aF + 14 * PI * (1 - Math.pow(1 - s, 2.2));
+        pts.push(new THREE.Vector3(r * Math.cos(a), r * Math.sin(a), z)); spd.push(1.6 - 1.2 * s); bri.push(1 - (5 / 6) * Math.pow(s, 1.2));
+      }
+      // nest: the arms fold in and wind round Reality at the same size as round meta-consciousness, at a third of the brightness
+      const aN = aF + 14 * PI, rF = 124, NR = MR, th0 = Math.acos(Math.min(1, (RS - RZ) / NR));
+      for (let i = 1; i <= nN; i++) {
+        const s = i / nN, th = th0 + (PI - th0) * s, w = Math.min(1, s / 0.5), ww = w * w * (3 - 2 * w);
+        const r = rF + (NR * Math.sin(th) + 6 - rF) * ww, z = RS - NR * Math.cos(th), a = aN + 6 * PI * Math.pow(s, 1.2);
+        pts.push(new THREE.Vector3(r * Math.cos(a), r * Math.sin(a), z)); const q = s * s * (3 - 2 * s); spd.push(0.5); bri.push((1 - 0.68 * q) / 6);   // dims progressively to 0.32, the opacity of Reality's figure-eights
+      }
+      // smooth the turn where the fountain folds in round Reality, so the arms bend instead of breaking
+      const ij = nJ + 1 + nW + nF, src = pts.map(p => p.clone());
+      for (let i = Math.max(0, ij - 220); i < Math.min(pts.length, ij + 220); i++) {
+        const sg = 1 + 45 * Math.exp(-Math.pow((i - ij) / 110, 2)), R = Math.ceil(3 * sg);
+        let wx = 0, wy = 0, wz = 0, ws = 0;
+        for (let k = Math.max(0, i - R); k <= Math.min(pts.length - 1, i + R); k++) {
+          const w = Math.exp(-0.5 * Math.pow((k - i) / sg, 2));
+          wx += src[k].x * w; wy += src[k].y * w; wz += src[k].z * w; ws += w;
+        }
+        pts[i].set(wx / ws, wy / ws, wz / ws);
+      }
+      return { pts, spd, bri };
+    }
+    const strands = [0, 2 * PI / 3, 4 * PI / 3].map(beingPath);
+    const auraMats = [];
+    const strandMats = strands.map(({ pts, bri }) => {
+      const cols = new Float32Array(pts.length * 3);
+      bri.forEach((v, i) => { cols[i*3] = GOLD.r * v; cols[i*3+1] = GOLD.g * v; cols[i*3+2] = GOLD.b * v; });
+      const lg = new THREE.BufferGeometry().setFromPoints(pts);
+      lg.setAttribute('color', new THREE.BufferAttribute(cols, 3));
+      const m = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 1, depthWrite: false, blending: THREE.AdditiveBlending });
+      scene.add(new THREE.Line(lg, m));
+      const ap = [], ac = [];
+      pts.forEach((p, i) => { if (i % 2 === 0) { ap.push(p); ac.push(cols[i*3], cols[i*3+1], cols[i*3+2]); } });
+      const agp = new THREE.BufferGeometry().setFromPoints(ap);
+      agp.setAttribute('color', new THREE.Float32BufferAttribute(ac, 3));
+      const aura = new THREE.PointsMaterial({ size: 14, map: glowTex, vertexColors: true, transparent: true, opacity: 0.3, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true });
+      scene.add(new THREE.Points(agp, aura));
+      auraMats.push(aura);
+      return m;
+    });
+    const PER = 340, NS = strands.length, BN = PER * NS;
+    const bp = new Float32Array(BN * 3), bc = new Float32Array(BN * 3), bt = new Float32Array(BN), bv = new Float32Array(BN);
+    for (let i = 0; i < BN; i++) { bt[i] = Math.random(); bv[i] = 0.0004 + Math.random() * 0.0003; }
+    const bgeo = new THREE.BufferGeometry();
+    bgeo.setAttribute('position', new THREE.BufferAttribute(bp, 3));
+    bgeo.setAttribute('color', new THREE.BufferAttribute(bc, 3));
+    scene.add(new THREE.Points(bgeo, new THREE.PointsMaterial({ size: 7, map: glowTex, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true })));
+    scene.add(new THREE.Points(bgeo, new THREE.PointsMaterial({ size: 22, map: glowTex, vertexColors: true, transparent: true, opacity: 0.38, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true })));
+
+    // the returning glow: from along the Chiasm's light, out and round to the seen faces
+    const targets = [];
+    surfaceNodes.forEach(s => { if (s.key !== 'H' && s.key !== 'R') targets.push(s.at.clone().multiplyScalar(1.13)); });
+    [PI / 4, 3 * PI / 4, 5 * PI / 4, 7 * PI / 4].forEach(a => targets.push(new THREE.Vector3(30 * Math.cos(a), 30 * Math.sin(a), RS + 44)));
+    const glowPaths = targets.map(T => {
+      const d = new THREE.Vector2(T.x, T.y); if (d.length() < 1e-3) d.set(1, 0); d.normalize();
+      const H = (r, z) => new THREE.Vector3(d.x * r, d.y * r, z);
+      return new THREE.CatmullRomCurve3([H(0, XZ - 1.6 * RS), H(1.3 * RS, XZ - 0.9 * RS), H(2.3 * RS, -0.4 * RS),
+        H(2.0 * RS, 0.7 * RS), H(1.3 * RS, 1.25 * RS), T], false, 'centripetal').getPoints(220);
+    });
+    const GPER = 36, GN = glowPaths.length * GPER;
+    const gp = new Float32Array(GN * 3), gc = new Float32Array(GN * 3), gt = new Float32Array(GN), gv = new Float32Array(GN);
+    for (let i = 0; i < GN; i++) { gt[i] = Math.random(); gv[i] = 0.0007 + Math.random() * 0.0007; }
+    const ggeo = new THREE.BufferGeometry();
+    ggeo.setAttribute('position', new THREE.BufferAttribute(gp, 3));
+    ggeo.setAttribute('color', new THREE.BufferAttribute(gc, 3));
+    scene.add(new THREE.Points(ggeo, new THREE.PointsMaterial({ size: 3.2, map: glowTex, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true })));
+
+    flowUpdates.push(() => {
+      const vis = 1 - view.m;
+      strandMats.forEach(m => { m.opacity = vis; });
+      auraMats.forEach(m => { m.opacity = 0.3 * vis; });
+      for (let s = 0; s < NS; s++) {
+        const { pts, spd, bri } = strands[s], N = pts.length;
+        for (let k = 0; k < PER; k++) {
+          const i = s * PER + k;
+          if (!reduce) { const j0 = Math.min(N - 2, Math.floor(bt[i] * (N - 1))); bt[i] += bv[i] * spd[j0]; if (bt[i] >= 1) bt[i] -= 1; }
+          const x = bt[i] * (N - 1), j = Math.min(N - 2, Math.floor(x)), f = x - j, a = pts[j], b = pts[j + 1];
+          bp[i*3] = a.x + (b.x - a.x) * f; bp[i*3+1] = a.y + (b.y - a.y) * f; bp[i*3+2] = a.z + (b.z - a.z) * f;
+          const fade = Math.min(1, bt[i] * 12) * bri[j] * vis * 1.6;
+          bc[i*3] = GOLD.r * fade; bc[i*3+1] = GOLD.g * fade; bc[i*3+2] = GOLD.b * fade;
+        }
+      }
+      bgeo.attributes.position.needsUpdate = true; bgeo.attributes.color.needsUpdate = true;
+      for (let p = 0; p < glowPaths.length; p++) {
+        const pts = glowPaths[p], N = pts.length;
+        for (let k = 0; k < GPER; k++) {
+          const i = p * GPER + k;
+          if (!reduce) { gt[i] += gv[i]; if (gt[i] >= 1) gt[i] -= 1; }
+          const x = gt[i] * (N - 1), j = Math.min(N - 2, Math.floor(x)), f = x - j, a = pts[j], b = pts[j + 1];
+          gp[i*3] = a.x + (b.x - a.x) * f; gp[i*3+1] = a.y + (b.y - a.y) * f; gp[i*3+2] = a.z + (b.z - a.z) * f;
+          const fade = 0.5 * Math.sin(PI * gt[i]) * vis;
+          gc[i*3] = REDC.r * fade; gc[i*3+1] = REDC.g * fade; gc[i*3+2] = REDC.b * fade;
+        }
+      }
+      ggeo.attributes.position.needsUpdate = true; ggeo.attributes.color.needsUpdate = true;
+    });
+  }
+
+  // the view from consciousness. The camera flies into meta-consciousness and the whole structure is
+  // drawn in after it until the screen is pure light; then it pulls slowly back through the layers of
+  // that light, each named as it comes into view, brightest at the centre, until the whole light rests
+  // in the dark. Consciousness is the dark: the one seeing, never in the seen.
+  {
+    const lightScene = new THREE.Scene();
+    lightScene.visible = false;
+    const discTex = (() => {
+      const c = document.createElement('canvas'); c.width = c.height = 256;
+      const x = c.getContext('2d'), g = x.createRadialGradient(128, 128, 0, 128, 128, 128);
+      g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.78, 'rgba(255,255,255,0.85)');
+      g.addColorStop(0.9, 'rgba(255,255,255,0.35)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+      x.fillStyle = g; x.fillRect(0, 0, 256, 256);
+      const t = new THREE.CanvasTexture(c); t.needsUpdate = true; return t;
+    })();
+    const NAMES = ['The Chiasm', 'Horizon of Knowing', 'Quantum limits', 'Lived A · Lived B', 'Cosmos · DNA and atoms', 'Person A · Person B', 'Reality', 'Meta-consciousness'];
+    const COLS = [0xffffff, 0xfff6e4, 0xffefcf, 0xffe6bb, 0xffdca6, 0xf6d6a8, 0xe8d4b8, 0xcfd6ff];
+    const OPS = [0.95, 0.34, 0.27, 0.22, 0.18, 0.15, 0.12, 0.1];
+    const RAD = NAMES.map((_, i) => 6 * Math.pow(380 / 6, i / 7));
+    RAD.forEach((r, i) => {
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: discTex, color: COLS[i], transparent: true, opacity: OPS[i], depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending }));
+      sp.scale.set(2 * r, 2 * r, 1); lightScene.add(sp);
+    });
+    const tints = [[0xffbf3c, 1], [0xff5a4e, -1]].map(([c, side]) => {
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: c, transparent: true, opacity: 0.14, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending }));
+      sp.scale.set(110, 110, 1); lightScene.add(sp); return { sp, side };
+    });
+    // the tunnel: streaks of light rushing past along its walls toward a light at the far end, the
+    // centre of meta-consciousness, as near-death accounts describe it
+    const tunnelScene = new THREE.Scene(); tunnelScene.visible = false;
+    const tGroup = new THREE.Group(); tunnelScene.add(tGroup);
+    const TN = 1800, tpos = new Float32Array(TN * 3), tcol = new Float32Array(TN * 3), ta = new Float32Array(TN), tr = new Float32Array(TN), tz = new Float32Array(TN), tsp = new Float32Array(TN);
+    for (let i = 0; i < TN; i++) { ta[i] = Math.random() * 2 * PI; tr[i] = 16 + Math.random() * 12; tz[i] = Math.random(); tsp[i] = 0.004 + Math.random() * 0.006; }
+    const tg = new THREE.BufferGeometry();
+    tg.setAttribute('position', new THREE.BufferAttribute(tpos, 3)); tg.setAttribute('color', new THREE.BufferAttribute(tcol, 3));
+    tGroup.add(new THREE.Points(tg, new THREE.PointsMaterial({ size: 2.6, map: glowTex, vertexColors: true, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending })));
+    const endLight = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xfff8ec, transparent: true, opacity: 1, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending }));
+    tGroup.add(endLight);
+    const _render = renderer.render.bind(renderer);
+    renderer.autoClear = false;
+    renderer.render = (s, c) => { renderer.clear(); _render(s, c); if (s === scene) { if (tunnelScene.visible) _render(tunnelScene, c); if (lightScene.visible) _render(lightScene, c); } };
+
+    // page elements: the switch, a white veil, the name of each layer, and the list
+    const css = document.createElement('style');
+    css.textContent = '.cview{position:absolute;top:14px;right:14px;z-index:4;font:500 12px/1 "JetBrains Mono",ui-monospace,Menlo,monospace;color:#e8eaf2;background:rgba(11,15,25,.7);border:1px solid #2a3350;border-radius:999px;padding:8px 13px;cursor:pointer}.cview:hover,.cview:focus-visible{border-color:#f2c14e}.cview[disabled]{opacity:.5;cursor:default}' +
+      '.cveil{position:absolute;inset:0;z-index:3;background:#fffaf0;opacity:0;pointer-events:none}.ctun{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0}' +
+      '.cname{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);z-index:3;font:400 22px/1.2 "Fraunces","Times New Roman",serif;color:#fff8ec;text-shadow:0 0 18px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .9s ease;white-space:nowrap}' +
+      '.clist{position:absolute;top:56px;right:14px;z-index:3;max-width:min(300px,calc(100% - 28px));padding:12px 14px;background:rgba(11,15,25,.55);border:1px solid #2a3350;border-radius:10px;font:400 12px/1.45 "JetBrains Mono",ui-monospace,Menlo,monospace;color:#e8eaf2;opacity:0;pointer-events:none;transition:opacity 1.2s ease}.clist.on{opacity:1}.clh{color:#9aa3b8;margin-bottom:4px;letter-spacing:.04em}.cln{color:#9aa3b8;margin-bottom:8px;font-style:italic}.clr{display:flex;align-items:center;gap:9px;margin:4px 0}.clr i{width:10px;height:10px;border-radius:999px;flex-shrink:0}' +
+      '#theater .cview,#theater .clist,#theater .cname,#theater .cveil,#theater .ctun{display:none!important}';
+    document.head.appendChild(css);
+    const host = renderer.domElement.parentNode;
+    const mk = (tag, cls) => { const e = document.createElement(tag); e.className = cls; if (host) host.appendChild(e); return e; };
+    const tun = mk('div', 'ctun'), veil = mk('div', 'cveil'), nameEl = mk('div', 'cname');
+    const panel = mk('div', 'clist');
+    panel.setAttribute('aria-hidden', 'true');
+    const LV = [1, 0.88, 0.75, 0.55, 0.4, 0.3, 0.2, 0.1];
+    panel.innerHTML = '<div class="clh">Within the one light · brightest to faintest</div><div class="cln">The light is distinctions apprehended as one. Consciousness is the dark around it: the one seeing, never in the seen.</div>' +
+      NAMES.map((t, i) => '<div class="clr"><i style="background:rgba(255,246,228,' + LV[i] + ');box-shadow:0 0 ' + Math.round(10 * LV[i]) + 'px rgba(255,240,210,' + LV[i] + ')"></i>' + t + (i === 6 ? ', faintest of the material plane' : i === 7 ? ', the outer glow that holds it all' : i === 0 ? ', the bright centre' : '') + '</div>').join('');
+    const btn = mk('button', 'cview');
+    btn.type = 'button'; btn.textContent = 'View from consciousness'; btn.setAttribute('aria-pressed', 'false');
+
+    const ease = k => k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+    const clamp = k => Math.max(0, Math.min(1, k));
+    const TAN = Math.tan(22.5 * PI / 180), D0 = RAD[0] * 1.15 / TAN, D1 = RAD[7] * 1.12 / TAN;
+    let state = 'inside', t0 = 0, saved = camState.radius, shown = -1, tt = 0;
+    function setName(i) {
+      if (i === shown) return;
+      shown = i;
+      nameEl.style.opacity = 0;
+      if (i >= 0) setTimeout(() => { if (shown === i) { nameEl.textContent = NAMES[i]; nameEl.style.opacity = 1; } }, 350);
+    }
+    function go(s) { state = s; t0 = performance.now(); }
+    btn.addEventListener('click', () => {
+      if (state === 'inside') { saved = camState.radius; go('in'); btn.textContent = 'Back to the material plane'; btn.setAttribute('aria-pressed', 'true'); }
+      else if (state === 'c') { panel.classList.remove('on'); setName(-1); go('rin'); btn.textContent = 'View from consciousness'; btn.setAttribute('aria-pressed', 'false'); }
+    });
+    // one frame of the tunnel at progress uf (0 = on the material plane, 1 = at the light); dir is the
+    // direction the streaks travel: toward the viewer going in, away from the viewer coming back
+    function tunnelFrame(uf, dir) {
+      const e = Math.pow(uf, 2.1);
+      camState.radius = saved + (34 - saved) * e; updateCamera();
+      view.m = e;
+      const R = 78 - 62 * ease(clamp(uf / 0.85));
+      tun.style.opacity = clamp(uf / 0.15);
+      tun.style.background = 'radial-gradient(circle at 50% 50%, rgba(0,0,0,0) ' + R.toFixed(1) + '%, rgba(4,5,12,0.97) ' + (R + 16).toFixed(1) + '%)';
+      tunnelScene.visible = uf > 0.05;
+      tGroup.lookAt(camera.position);
+      const d = camState.radius, glow = clamp((uf - 0.05) / 0.4);
+      for (let i = 0; i < TN; i++) {
+        if (!reduce) { tz[i] += dir * tsp[i] * (0.6 + 2.4 * e); if (tz[i] > 1) tz[i] -= 1; if (tz[i] < 0) tz[i] += 1; }
+        const z = tz[i] * d * 0.97, w = Math.min(1, tz[i] / 0.25) * (tz[i] > 0.9 ? (1 - tz[i]) / 0.1 : 1) * glow;
+        const rw = tr[i] * (0.4 + z / 45);   // the walls widen toward the viewer, so the tunnel converges on the light
+        tpos[i * 3] = rw * Math.cos(ta[i]); tpos[i * 3 + 1] = rw * Math.sin(ta[i]); tpos[i * 3 + 2] = z;
+        tcol[i * 3] = w; tcol[i * 3 + 1] = w * 0.94; tcol[i * 3 + 2] = w * 0.82;
+      }
+      tg.attributes.position.needsUpdate = true; tg.attributes.color.needsUpdate = true;
+      const L = 30 + 260 * Math.pow(uf, 3); endLight.scale.set(L, L, 1);
+      veil.style.opacity = clamp((uf - 0.8) / 0.2);
+    }
+    flowUpdates.push(() => {
+      btn.disabled = !(state === 'inside' || state === 'c');
+      const th = document.getElementById('theater');
+      if (th && !th.hidden && state !== 'inside') {
+        state = 'inside'; scene.scale.setScalar(1); view.m = 0; lightScene.visible = false; tunnelScene.visible = false; veil.style.opacity = 0; tun.style.opacity = 0;
+        panel.classList.remove('on'); setName(-1); btn.textContent = 'View from consciousness';
+      }
+      if (!reduce) tt += 0.01;
+      tints.forEach(t => { const a = tt * 0.6 * t.side; t.sp.position.set(28 * Math.cos(a), 28 * Math.sin(a) * t.side, 0); });
+      const k = (performance.now() - t0);
+      if (state === 'in') {                       // tunnel vision into the centre of meta-consciousness
+        const u = clamp(k / 6500);
+        tunnelFrame(u, 1);
+        if (u >= 1) {
+          tunnelScene.visible = false; tun.style.opacity = 0;
+          scene.scale.setScalar(0.001); view.m = 1; lightScene.visible = true; camState.radius = D0; updateCamera(); go('out');
+        }
+      } else if (state === 'out') {                // pull back through the layers of light
+        const u = clamp(k / 16000), e = ease(u);
+        veil.style.opacity = 1 - clamp(u / 0.07);
+        camState.radius = D0 * Math.pow(D1 / D0, e); updateCamera();
+        let fit = -1; RAD.forEach((r, i) => { if (r * 1.12 <= TAN * camState.radius) fit = i; });
+        setName(u < 0.97 ? fit : -1);
+        if (u >= 1) { go('c'); panel.classList.add('on'); panel.setAttribute('aria-hidden', 'false'); }
+      } else if (state === 'rin') {                // back in through the layers of light, named in reverse
+        const u = clamp(k / 9000), e = ease(u);
+        veil.style.opacity = clamp((u - 0.9) / 0.1);
+        camState.radius = D1 * Math.pow(D0 / D1, e); updateCamera();
+        let fit = -1; RAD.forEach((r, i) => { if (r * 1.12 <= TAN * camState.radius) fit = i; });
+        setName(u > 0.03 && u < 0.92 ? fit : -1);
+        if (u >= 1) { lightScene.visible = false; scene.scale.setScalar(1); camState.radius = 34; updateCamera(); go('rtun'); }
+      } else if (state === 'rtun') {               // out of the tunnel, backwards, to the material plane
+        const u = clamp(k / 6500);
+        tunnelFrame(1 - u, -1);
+        if (u >= 1) { tunnelScene.visible = false; tun.style.opacity = 0; veil.style.opacity = 0; view.m = 0; state = 'inside'; }
+      }
+    });
+  }
+
+  // Reality's matching figure-eight, so both poles of the axis are joined to the core the same way
+  {
+    const R = new THREE.Vector3(0, 0, RS);
+    const center = R.clone().multiplyScalar(0.5);
+    const q = orient(R.clone(), new THREE.Vector3(0, 1, 0));
+    addCluster(center, RS / 2, q, 0xffe4a8, 1800, 4, 0.32, -1, 0.3);
+    addEnvelope(center, RS / 2, q, 0xffe4a8, 4000, 0.22);
+  }
+
+  // the sphere's surface: a faint silver skin
+  {
+    const n = 16000, pos = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) {
+      const t = Math.random() * PI * 2, ph = Math.acos(Math.random() * 2 - 1);
+      const r = RS + (Math.random() - 0.5) * 5, sp = Math.sin(ph);
+      pos[i*3] = r * sp * Math.cos(t); pos[i*3+1] = r * Math.cos(ph); pos[i*3+2] = r * sp * Math.sin(t);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const pts = new THREE.Points(g, pointsMat(0x8fa0d8, 1.6, 0.16));
+    const grp = new THREE.Group(); grp.add(pts); scene.add(grp);
+    orbGroups.push({ grp, spin: 0.0006 });
+  }
+
+  // --- text sprites: labels and the two equations ---
+  function textSprite(lines, opts){
+    const c = document.createElement('canvas');
+    const W = 1024, LH = opts.size * 1.25;
+    c.width = W; c.height = Math.ceil(LH * lines.length + opts.size * 0.6);
+    const ctx = c.getContext('2d');
+    function draw(){
+      ctx.clearRect(0, 0, c.width, c.height);
+      ctx.font = opts.font.replace('{s}', opts.size);
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      lines.forEach((l, i) => {
+        const y = opts.size * 0.3 + LH * (i + 0.5);
+        ctx.lineWidth = opts.size * 0.18; ctx.strokeStyle = 'rgba(5,6,17,0.85)'; ctx.strokeText(l, W / 2, y);
+        ctx.fillStyle = opts.color; ctx.fillText(l, W / 2, y);
+      });
+    }
+    draw();
+    const tex = new THREE.CanvasTexture(c);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { draw(); tex.needsUpdate = true; });
+    const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, opacity: opts.opacity || 0.9, depthTest: false, depthWrite: false });
+    const s = new THREE.Sprite(mat);
+    const w = opts.width;
+    s.scale.set(w, w * c.height / W, 1);
+    s.position.copy(opts.at);
+    scene.add(s);
+    return s;
+  }
+  const LBL = "600 {s}px Inter, system-ui, sans-serif";
+  const lbl = (lines, at, color, width, op) => textSprite(lines, { font: LBL, size: 64, color, at, width: width || 110, opacity: op });
+  lbl(['Reality'], P(0, 0, RS + 52), '#ffe4a8', 90);
+  lbl(['Chiasm'], new THREE.Vector3(0, 46, -1.5 * RS), '#eef0ff', 90);
+  lbl(['Horizon of Knowing'], new THREE.Vector3(0.34 * RS, 0.34 * RS, -2.05 * RS), '#dcd8ff', 150, 0.85);
+  lbl(['Meta-consciousness'], new THREE.Vector3(0, -112, 0), '#ffd77a', 150);
+  lbl(['the unconscious,', 'from this side'], new THREE.Vector3(0, -148, 0), '#e8c98a', 120, 0.7);
+
+  const EQ = 'italic {s}px "STIX Two Text", "Cambria Math", "Times New Roman", serif';
+  // equation symbols, each placed on the part of the figure it stands for
+  function sym(t, at, color, h, op) {
+    const c = document.createElement('canvas'), ctx = c.getContext('2d'), S = 160;
+    const font = 'italic ' + S + 'px "STIX Two Text", "Cambria Math", "Times New Roman", serif';
+    ctx.font = font;
+    c.width = Math.ceil(ctx.measureText(t).width + S * 0.6);
+    c.height = Math.ceil(S * 1.5);
+    const draw = () => {
+      ctx.clearRect(0, 0, c.width, c.height);
+      ctx.font = font; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.lineWidth = S * 0.14; ctx.strokeStyle = 'rgba(5,6,17,0.85)'; ctx.strokeText(t, c.width / 2, c.height / 2);
+      ctx.fillStyle = color; ctx.fillText(t, c.width / 2, c.height / 2);
+    };
+    draw();
+    const tex = new THREE.CanvasTexture(c);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { draw(); tex.needsUpdate = true; });
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, opacity: op || 0.92, depthTest: false, depthWrite: false }));
+    s.scale.set(h * c.width / c.height, h, 1);
+    s.position.copy(at);
+    scene.add(s);
+    return s;
+  }
+  sym('Ω', new THREE.Vector3(-0.8 * RS, 0.8 * RS, 0.25 * RS), '#ffe9b0', 62);          // the whole: the main sphere
+  sym('=', new THREE.Vector3(0, -4, -1.45 * RS - 26), '#ffffff', 44);                         // the Chiasm
+  sym('Ω', new THREE.Vector3(0, -0.5 * RS, -0.12 * RS), '#c7d0ff', 36);                  // the whole again: meta-consciousness, where the Chiasm lines return
+  sym('⊕ ε(Ω)', new THREE.Vector3(0, 0.55 * RS, -1.95 * RS), '#dcd8ff', 34);  // the horizon bows: the residue
+  sym('ΣΦ = 0', P(0, 0, RS + 22).add(new THREE.Vector3(0, -36, 0)), '#ffe4a8', 26); // Reality: the balance
+  sym('Φᴀ', P(PI/6, 0, RS + 30), '#ffc9bd', 24);
+  sym('Φʙ', P(PI/6, PI, RS + 30), '#c2d4ff', 24);
+  sym('Φᴄ', P(PI/4, PI/2, RS + 30), '#f6d27a', 24);
+  sym('Φᴍ', P(PI/4, -PI/2, RS + 30), '#ffe2a6', 24);
+  sym('Sᴀ', P(PI/3 + 0.13, 0, RS + 30), '#ffc9bd', 24);
+  sym('Sʙ', P(PI/3 + 0.13, PI, RS + 30), '#c2d4ff', 24);
+  sym('Lᴀ', P(2*PI/3 + 0.13, 0, RS + 30), '#ffa3a3', 24);
+  sym('Lʙ', P(2*PI/3 + 0.13, PI, RS + 30), '#a8e1ff', 24);
+  sym('∞', new THREE.Vector3(0, -150, 0), '#ffd77a', 36);
+  sym('ρᴀ = Trʙ |ψ⟩⟨ψ|', P(.8*PI, PI/2, RS + 75), '#fff1c9', 22);   // entanglement: the part keeps a trace of the whole                               // the core joint
+
+  // --- animation ---
+  const _v = new THREE.Vector3();
+  let paused = false;
+  document.addEventListener('visibilitychange', () => { paused = document.hidden; if (!paused) requestAnimationFrame(animate); });
+
+  function animate(){
+    if (paused) return;
+    for (const f of figs) {
+      if (!reduce) f.angle += f.rate * flipSpeed;
+      f.flipQ.setFromAxisAngle(f.flipAxis, f.angle);
+      f.finalQ.copy(f.orientQ).multiply(f.baseQ).multiply(f.flipQ);
+      const pos = f.positions, h = f.half, c = f.center, q = f.finalQ;
+      const tArr = f.tArr, vArr = f.vArr, tSp = f.tSpeed, tr = f.tr;
+      for (let k = 0, n = tArr.length; k < n; k++) {
+        if (!reduce) { tArr[k] += tSp[k]; vArr[k] += 0.012; }
+        const tt = tArr[k], ct = Math.cos(tt), st = Math.sin(tt), c2t = Math.cos(2 * tt);
+        const lpx = h * ct, lpy = h * st * ct;
+        let tgx = -st, tgy = c2t;
+        const tm = Math.hypot(tgx, tgy) || 1e-6; tgx /= tm; tgy /= tm;
+        const cv = Math.cos(vArr[k]), sv = Math.sin(vArr[k]), r = tr[k] * TUBE_R;
+        _v.set(lpx + r * cv * -tgy, lpy + r * cv * tgx, r * sv).applyQuaternion(q);
+        const o = k * 3;
+        pos[o] = _v.x + c.x; pos[o+1] = _v.y + c.y; pos[o+2] = _v.z + c.z;
+      }
+      f.geom.attributes.position.needsUpdate = true;
+    }
+    for (const u of flowUpdates) u();
+    if (explore.tween) explore.tween();
+    if (!reduce && !explore.open) {
+      for (const o of orbGroups) o.grp.rotation.y += o.spin;
+      // golden-ratio counter-rhythm, as in the original field
+      scene.rotation.y += 0.0012;
+      camState.theta -= 0.0012 * 0.618;
+      updateCamera();
+    }
+    renderer.render(scene, camera);
+    requestAnimationFrame(animate);
+  }
+
+  // --- explore: click a part of the field for a short explanation, then step through the parts in order ---
+  const explore = { open: false, i: -1, tween: null };
+  const easeIO = k => k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+  {
+    const STOPS = [
+      { t: 'Reality', p: P(0, 0, RS), r: 1000, b: 'where the flows meet and balance',
+        d: 'The front pole of the figure, where four flows meet and balance: the two people, the cosmos and the atomic scale. It is also the fountain, where being arrives and opens out as the world that is lived and seen.' },
+      { t: 'The people', p: P(PI / 3, 0, RS), r: 1000, b: 'two-faced orbs, lived and seen',
+        d: 'Each person is one orb with two faces, P = L ∞ S. The gold half, lived, faces the core; the red half, seen, faces the world and is lit by the returning glow.' },
+      { t: 'The lived sides', p: P(2 * PI / 3, 0, RS), r: 1000, b: 'the world as undergone from inside',
+        d: 'Further from Reality lies each person’s lived side: the world as undergone from inside. Chains of figure-eights carry it on toward the quantum limits.' },
+      { t: 'Cosmos and atoms', p: P(0.5 * PI, PI / 2, RS), r: 1000, b: 'the seen world at its extremes',
+        d: 'The seen chain at its largest and smallest scales, from galaxies to DNA and atoms. It runs on to the quantum limits as the lived chains do.' },
+      { t: 'The quantum limits', p: P(0.87 * PI, 0, RS), r: 1000, b: 'where seeing and feeling separate',
+        d: 'Four places where description begins to fail: field, entanglement and foam. Here the seen and the felt separate. Seeing climbs the horizon as knowing; feeling turns inward to the core.' },
+      { t: 'The Horizon of Knowing', p: new THREE.Vector3(0.34 * RS, 0.34 * RS, -2.05 * RS), r: 1500, b: 'how far knowing reaches',
+        d: 'The bows arcing out from the quantum limits. Faint arrows climb them, slowing and dimming, and most fade before the far side, marking how far understanding reaches.' },
+      { t: 'Meta-consciousness', p: new THREE.Vector3(0, 0, 0), r: 800, b: 'the core where the vortices meet',
+        d: 'The core that every node loops into. Met from the material side it is the unconscious, registering the whole without knowing its parts. The two vortices pass each other here, and spin is handed from one to the other.' },
+      { t: 'The knowing vortex', p: new THREE.Vector3(0, 0, -0.75 * RS), r: 1000, b: 'knowing tightening into the drain',
+        d: 'Silver: knowing drains from the core toward the Chiasm, tightening and speeding up as it narrows, like water into a drain.' },
+      { t: 'The Chiasm', p: new THREE.Vector3(0, 0, -1.45 * RS), r: 1100, b: 'where knowing ends and the streams exchange',
+        d: 'The brightest point in the field, opposite Reality, where knowing ends. Knowing arriving over the horizon meets the drain head on, and the two exchange: being of knowing and knowing of being leave in opposite directions.' },
+      { t: 'The knowing of being', p: new THREE.Vector3(0, 0, -2.3 * RS), r: 1500, b: 'the light, and the glow that returns',
+        d: 'Red: the Chiasm’s light, leaving into the dark. It comes back round the outside as a faint glow on the seen face of every orb.' },
+      { t: 'The being vortex', p: new THREE.Vector3(0, 0, 0.55 * RS), r: 1000, b: 'the fountain opening into Reality',
+        d: 'Gold: being leaves the Chiasm as a jet, slows against the drain, is carried round the core turning the same way, and opens as a fountain into Reality, slowing as it widens. Around Reality it nests faintly, as it does around the core.' },
+      { t: 'Seen meets lived', p: P(PI / 3, 0, RS).lerp(P(2 * PI / 3, PI, RS), 0.25), r: 1000, b: 'where one appears and the other lives',
+        d: 'Two bright lines through the core, where one person’s seen side meets the other’s lived side. Lived never touches lived: how one appears meets how the other lives.' }
+    ];
+    const css = document.createElement('style');
+    css.textContent = '.fx-panel{position:fixed;left:max(20px,calc(env(safe-area-inset-left,0px) + 20px));bottom:calc(env(safe-area-inset-bottom,0px) + 34px);z-index:5;max-width:min(380px,calc(100% - 40px));padding:14px 16px;background:rgba(11,15,25,.9);border:1px solid #2a3350;border-radius:10px;color:#e8eaf2;display:none}' +
+      '.fx-panel.on{display:block}' +
+      '.fx-count{font:500 11px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#9aa3b8;margin:0 0 8px}' +
+      '.fx-panel h3{margin:0 0 6px;font:500 19px/1.25 "Bricolage Grotesque","Avenir Next",system-ui,sans-serif;color:#f2c14e}' +
+      '.fx-panel p{margin:0 0 10px;font:400 15px/1.55 "Source Serif 4",Georgia,serif}' +
+      '.fx-panel .fx-next{font-size:13px;color:#9aa3b8}' +
+      '.fx-btns{display:flex;gap:8px;flex-wrap:wrap}' +
+      '.fx-btns button{font:500 12px/1 "JetBrains Mono",ui-monospace,monospace;color:#e8eaf2;background:none;border:1px solid #2a3350;border-radius:6px;padding:8px 12px;cursor:pointer}' +
+      '.fx-btns button:hover{border-color:#f2c14e}.fx-btns button:focus-visible{outline:2px solid #f2c14e;outline-offset:2px}' +
+      '@media (max-width:640px){.fx-panel{left:0;right:0;bottom:0;max-width:none;border-radius:14px 14px 0 0;border-bottom:0;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}.fx-btns button{min-height:44px;flex:1 1 0}}' +
+      'body.fx-on #eqbar,body.fx-on #hint,body.fx-on #license{opacity:0;transition:opacity .4s}' +
+      '#theater .fx-panel{display:none!important}';
+    document.head.appendChild(css);
+    const panel = document.createElement('div');
+    panel.className = 'fx-panel';
+    panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-live', 'polite'); panel.setAttribute('aria-label', 'About this part of the field');
+    panel.innerHTML = '<div class="fx-count"></div><h3></h3><p class="fx-d"></p><p class="fx-next"></p>' +
+      '<div class="fx-btns"><button type="button" data-a="prev">Previous</button><button type="button" data-a="next">Next</button><button type="button" data-a="exit">Exit</button></div>';
+    // phones: a sheet over the bottom of the screen; larger screens: a panel at the lower left
+    const mq = matchMedia('(max-width: 640px)');
+    document.body.appendChild(panel);
+    // the view slides so the chosen part sits in the clear area: beside the panel, or above the sheet
+    explore.off = 0; explore.offY = 0;
+    function applyOffset() {
+      const w = stage.clientWidth, h = stage.clientHeight;
+      if ((Math.abs(explore.off) < 0.5 && Math.abs(explore.offY) < 0.5) || !w || !h) camera.clearViewOffset(); else camera.setViewOffset(w, h, -explore.off, explore.offY, w, h);
+    }
+    new ResizeObserver(applyOffset).observe(stage);
+    const qs = s => panel.querySelector(s);
+    const mark = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffffff, transparent: true, opacity: 0.9, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending }));
+    mark.visible = false; scene.add(mark);
+    let mt = 0;
+    function face(s) {
+      scene.updateMatrixWorld();
+      const w = s.p.clone().applyMatrix4(scene.matrixWorld);
+      const th0 = camState.theta, ph0 = camState.phi, r0 = camState.radius, r1 = s.r * (stage.clientWidth < 640 ? 1.3 : 1);
+      const off0 = explore.off, off1 = mq.matches ? 0 : (panel.offsetWidth + 24) / 2;
+      const offY0 = explore.offY, offY1 = mq.matches ? panel.offsetHeight / 2 : 0;
+      let th1 = th0, ph1 = ph0;
+      if (w.length() > 1) { const d = w.normalize(); th1 = Math.atan2(d.z, d.x); ph1 = Math.min(PI - 0.3, Math.max(0.3, Math.acos(d.y))); }
+      let dth = th1 - th0; dth = ((dth + PI) % (2 * PI) + 2 * PI) % (2 * PI) - PI;
+      const t0 = performance.now();
+      explore.tween = () => {
+        const u = Math.min(1, (performance.now() - t0) / 1300), e = easeIO(u);
+        camState.theta = th0 + dth * e; camState.phi = ph0 + (ph1 - ph0) * e; camState.radius = r0 + (r1 - r0) * e;
+        explore.off = off0 + (off1 - off0) * e; explore.offY = offY0 + (offY1 - offY0) * e; applyOffset();
+        updateCamera();
+        if (u >= 1) explore.tween = null;
+      };
+    }
+    function show(i) {
+      const n = STOPS.length; i = ((i % n) + n) % n;
+      explore.open = true; explore.i = i;
+      const s = STOPS[i], nx = STOPS[(i + 1) % n];
+      qs('.fx-count').textContent = (i + 1) + ' of ' + n;
+      qs('h3').textContent = s.t;
+      qs('.fx-d').textContent = s.d;
+      qs('.fx-next').textContent = 'Next: ' + nx.t + ' — ' + (i === n - 1 ? 'the cycle begins again' : nx.b);
+      panel.classList.add('on');
+      document.body.classList.add('fx-on');
+      mark.position.copy(s.p); mark.visible = true;
+      face(s);
+    }
+    function close() {
+      explore.open = false; panel.classList.remove('on'); document.body.classList.remove('fx-on'); mark.visible = false;
+      const off0 = explore.off, offY0 = explore.offY, t0 = performance.now();
+      explore.tween = (off0 || offY0) ? () => {
+        const u = Math.min(1, (performance.now() - t0) / 700), k = 1 - easeIO(u);
+        explore.off = off0 * k; explore.offY = offY0 * k; applyOffset();
+        if (u >= 1) explore.tween = null;
+      } : null;
+    }
+    panel.addEventListener('click', e => {
+      const a = e.target.closest('button'); if (!a) return;
+      if (a.dataset.a === 'next') show(explore.i + 1); else if (a.dataset.a === 'prev') show(explore.i - 1); else close();
+    });
+    flowUpdates.push(() => {
+      if (explore.open && view.m > 0.01) close();
+      if (!mark.visible) return;
+      mt += 0.05; const s = 70 * (1 + 0.18 * Math.sin(mt)); mark.scale.set(s, s, 1);
+    });
+    const cv = renderer.domElement, downs = new Map(), _p = new THREE.Vector3();
+    cv.addEventListener('pointerdown', e => downs.set(e.pointerId, { x: e.clientX, y: e.clientY, t: performance.now() }));
+    cv.addEventListener('pointerup', e => {
+      const d = downs.get(e.pointerId); downs.delete(e.pointerId);
+      if (!d || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 6 || performance.now() - d.t > 450) return;
+      if (view.m > 0.01) return;
+      const rc = cv.getBoundingClientRect(); scene.updateMatrixWorld();
+      let best = -1, bd = 60;
+      STOPS.forEach((s, i) => {
+        _p.copy(s.p).applyMatrix4(scene.matrixWorld).project(camera);
+        if (_p.z > 1 || _p.z < -1) return;
+        const sx = rc.left + (_p.x + 1) / 2 * rc.width, sy = rc.top + (1 - _p.y) / 2 * rc.height;
+        const dd = Math.hypot(sx - e.clientX, sy - e.clientY);
+        if (dd < bd) { bd = dd; best = i; }
+      });
+      if (best >= 0) show(best);
+    });
+    document.addEventListener('keydown', e => {
+      if (!explore.open) return;
+      const th = document.getElementById('theater'); if (th && !th.hidden) return;
+      if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') show(explore.i + 1); else if (e.key === 'ArrowLeft') show(explore.i - 1);
+    });
+  }
+
+  // --- pointer controls ---
+  const el = renderer.domElement;
+  el.style.touchAction = 'none';
+  const pointers = new Map();
+  let lastPinch = 0;
+  el.addEventListener('pointerdown', e => { el.setPointerCapture(e.pointerId); pointers.set(e.pointerId, { x: e.clientX, y: e.clientY }); });
+  el.addEventListener('pointermove', e => {
+    if (!pointers.has(e.pointerId)) return;
+    const prev = pointers.get(e.pointerId);
+    const dx = e.clientX - prev.x, dy = e.clientY - prev.y;
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 1) {
+      camState.theta -= dx * 0.006;
+      camState.phi = Math.max(0.05, Math.min(PI - 0.05, camState.phi - dy * 0.006));
+      updateCamera();
+    } else if (pointers.size === 2) {
+      const pts = Array.from(pointers.values());
+      const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      if (lastPinch > 0) { camState.radius = Math.max(120, Math.min(3000, camState.radius * lastPinch / dist)); updateCamera(); }
+      lastPinch = dist;
+    }
+  });
+  const up = e => { pointers.delete(e.pointerId); if (pointers.size < 2) lastPinch = 0; };
+  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); el.addEventListener('pointerleave', up);
+  el.addEventListener('wheel', e => {
+    e.preventDefault();
+    camState.radius = Math.max(120, Math.min(3000, camState.radius * Math.exp(e.deltaY * 0.0012)));
+    updateCamera();
+  }, { passive: false });
+
+  animate();
+})();
+</script>
+
+</body></html>
